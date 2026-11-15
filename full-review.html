@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roots &amp; Prefixes Final Review</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;600&display=swap');
+
+  :root {
+    --bg: #faf8f4;
+    --surface: #ffffff;
+    --border: #e4ddd3;
+    --accent: #2d6a4f;
+    --accent-light: #e8f5ee;
+    --accent2: #b5632a;
+    --text: #1a1612;
+    --muted: #7a7168;
+    --correct: #2d6a4f;
+    --incorrect: #c0392b;
+    --correct-bg: #e8f5ee;
+    --incorrect-bg: #fdecea;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  header {
+    background: var(--accent);
+    color: white;
+    padding: 2rem 1.5rem 1.5rem;
+    text-align: center;
+  }
+
+  header .eyebrow {
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.75;
+    margin-bottom: 0.5rem;
+  }
+
+  header h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.8rem, 5vw, 2.8rem);
+    font-weight: 400;
+    line-height: 1.15;
+  }
+
+  header p {
+    margin-top: 0.6rem;
+    font-size: 0.92rem;
+    opacity: 0.85;
+  }
+
+  /* Tab nav */
+  .tab-nav {
+    display: flex;
+    overflow-x: auto;
+    background: var(--accent);
+    border-top: 1px solid rgba(255,255,255,0.15);
+    gap: 0;
+  }
+
+  .tab-nav button {
+    flex: 1 0 auto;
+    padding: 0.75rem 1.1rem;
+    background: transparent;
+    border: none;
+    color: rgba(255,255,255,0.65);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+  }
+
+  .tab-nav button:hover { color: white; }
+  .tab-nav button.active {
+    color: white;
+    border-bottom-color: #f4c96e;
+  }
+
+  /* Panels */
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  .panel-inner {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 2rem 1.25rem 4rem;
+  }
+
+  .week-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 0.35rem;
+  }
+
+  .panel-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.6rem;
+    font-weight: 400;
+    margin-bottom: 0.35rem;
+  }
+
+  .panel-subtitle {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 2rem;
+  }
+
+  /* Question cards */
+  .q-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.25rem 1.35rem;
+    margin-bottom: 1.1rem;
+  }
+
+  .q-num {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.45rem;
+  }
+
+  .q-text {
+    font-size: 0.97rem;
+    line-height: 1.55;
+    margin-bottom: 0.9rem;
+  }
+
+  .q-text em { font-style: italic; }
+
+  .choices { display: flex; flex-direction: column; gap: 0.45rem; }
+
+  .choice-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    padding: 0.55rem 0.75rem;
+    border: 1.5px solid var(--border);
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    line-height: 1.45;
+    transition: border-color 0.15s, background 0.15s;
+  }
+
+  .choice-label:hover { border-color: var(--accent); background: var(--accent-light); }
+
+  .choice-label input { margin-top: 2px; accent-color: var(--accent); flex-shrink: 0; }
+
+  .choice-label.correct-choice { border-color: var(--correct); background: var(--correct-bg); }
+  .choice-label.wrong-choice { border-color: var(--incorrect); background: var(--incorrect-bg); }
+
+  .feedback {
+    display: none;
+    margin-top: 0.75rem;
+    padding: 0.6rem 0.8rem;
+    border-radius: 7px;
+    font-size: 0.85rem;
+    line-height: 1.45;
+  }
+  .feedback.correct { display: block; background: var(--correct-bg); color: var(--correct); }
+  .feedback.incorrect { display: block; background: var(--incorrect-bg); color: var(--incorrect); }
+
+  /* Matching */
+  .match-table { width: 100%; border-collapse: collapse; margin-top: 0.5rem; }
+  .match-table th {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    font-weight: 600;
+    padding: 0 0 0.6rem;
+    text-align: left;
+  }
+  .match-table th:last-child { text-align: left; padding-left: 1rem; }
+  .match-table td { padding: 0.35rem 0; vertical-align: middle; }
+  .match-table td:first-child {
+    font-weight: 600;
+    font-size: 0.9rem;
+    width: 38%;
+    padding-right: 0.5rem;
+  }
+  .match-table td:last-child { padding-left: 1rem; }
+
+  .match-select {
+    width: 100%;
+    padding: 0.45rem 0.6rem;
+    border: 1.5px solid var(--border);
+    border-radius: 6px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    background: white;
+    color: var(--text);
+    cursor: pointer;
+    transition: border-color 0.15s;
+  }
+  .match-select:focus { outline: none; border-color: var(--accent); }
+  .match-select.correct-sel { border-color: var(--correct); background: var(--correct-bg); }
+  .match-select.wrong-sel { border-color: var(--incorrect); background: var(--incorrect-bg); }
+
+  /* Fill in blank */
+  .fitb-sentence {
+    font-size: 0.92rem;
+    line-height: 1.6;
+    margin-bottom: 0.85rem;
+  }
+
+  .fitb-sentence .blank-num {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--muted);
+    vertical-align: super;
+    margin-right: 2px;
+  }
+
+  .blank-select {
+    display: inline-block;
+    padding: 0.2rem 0.5rem;
+    border: 1.5px solid var(--border);
+    border-radius: 5px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem;
+    background: white;
+    color: var(--text);
+    cursor: pointer;
+    min-width: 140px;
+    transition: border-color 0.15s;
+  }
+  .blank-select:focus { outline: none; border-color: var(--accent); }
+  .blank-select.correct-sel { border-color: var(--correct); background: var(--correct-bg); }
+  .blank-select.wrong-sel { border-color: var(--incorrect); background: var(--incorrect-bg); }
+
+  .word-bank {
+    margin-top: 0.75rem;
+    padding: 0.65rem 0.85rem;
+    background: #f5f2ec;
+    border-radius: 7px;
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .word-bank strong { color: var(--text); font-weight: 600; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.7rem 1.4rem;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: opacity 0.15s, transform 0.1s;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-primary { background: var(--accent); color: white; }
+  .btn-primary:hover { opacity: 0.88; }
+  .btn-outline {
+    background: transparent;
+    color: var(--accent);
+    border: 1.5px solid var(--accent);
+  }
+  .btn-outline:hover { background: var(--accent-light); }
+  .btn-row {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-top: 1.35rem;
+  }
+
+  .next-hint {
+    font-size: 0.83rem;
+    color: var(--muted);
+    margin-top: 1rem;
+  }
+
+  /* Score panel */
+  #score-panel {
+    display: none;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 2.5rem 2rem;
+    text-align: center;
+    margin-top: 1.5rem;
+  }
+  #score-panel.active { display: block; }
+  #score-panel .score-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 3.5rem;
+    color: var(--accent);
+  }
+  #score-panel .score-label { font-size: 0.9rem; color: var(--muted); margin-top: 0.25rem; }
+  #score-panel .score-msg { font-size: 1rem; margin-top: 1rem; line-height: 1.55; }
+
+  .divider { border: none; border-top: 1px solid var(--border); margin: 2rem 0; }
+
+  .section-heading {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.05rem;
+    font-weight: 400;
+    margin-bottom: 0.2rem;
+    margin-top: 1.6rem;
+  }
+  .section-sub {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-bottom: 0.9rem;
+  }
+
+  .score-tally {
+    display: none;
+    padding: 0.5rem 0.85rem;
+    background: var(--accent-light);
+    border: 1px solid #b7dfc9;
+    border-radius: 7px;
+    font-size: 0.85rem;
+    color: var(--accent);
+    font-weight: 600;
+    margin-top: 0.75rem;
+  }
+  .score-tally.visible { display: inline-block; }
+
+  .match-table td:first-child .eg { display:block; font-weight:400; font-size:0.78rem; color:var(--muted); margin-top:2px; font-style:italic; }
+  .intro-card { background: var(--accent-light); border: 1px solid #b7dfc9; border-radius: 10px; padding: 1rem 1.2rem; font-size: 0.9rem; line-height: 1.55; margin-bottom: 1.5rem; }
+</style>
+
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">SAT Vocabulary &middot; Final Review</div>
+  <h1>Roots &amp; Prefixes</h1>
+  <p>You learned more than 300 words in this course. Here are the building blocks that connect them. These activities are self-check. Submit your answers at the end to see your results. :)</p>
+</header>
+
+<nav class="tab-nav" id="tabNav">
+  <button class="active" onclick="showTab(0)">Prefixes</button>
+  <button onclick="showTab(1)">Roots</button>
+  <button onclick="showTab(2)">Root Families</button>
+  <button onclick="showTab(3)">Crack the Code</button>
+</nav>
+
+<!-- PREFIXES -->
+<div class="panel active" id="panel-0">
+<div class="panel-inner">
+  <div class="week-label">Part 1</div>
+  <div class="panel-title">Prefixes</div>
+  <div class="panel-subtitle">A prefix sits at the front of a word and changes its meaning. These are the ones that showed up again and again in our sets.</div>
+
+  <div class="section-heading">Questions 1&ndash;5 &middot; Matching</div>
+  <div class="section-sub">Match each prefix to its meaning. The words underneath are ones we learned together.</div>
+  <div class="q-card">
+    <table class="match-table">
+      <tr><th>Prefix</th><th></th><th>Meaning</th></tr>
+      <tr>
+        <td><span class="blank-num">1</span> re-<span class="eg">recant, retract, recourse</span></td>
+        <td></td>
+        <td><select class="match-select" id="pa-1">
+          <option value="">Select one</option>
+          <option>apart, away, or not</option>
+          <option>out, out of</option>
+          <option>back or again</option>
+          <option>before</option>
+          <option>not</option>
+          </select></td>
+      </tr>
+      <tr>
+        <td><span class="blank-num">2</span> pre- / ante-<span class="eg">precedent, preclude, antecedent</span></td>
+        <td></td>
+        <td><select class="match-select" id="pa-2">
+          <option value="">Select one</option>
+          <option>apart, away, or not</option>
+          <option>not</option>
+          <option>before</option>
+          <option>back or again</option>
+          <option>out, out of</option>
+          </select></td>
+      </tr>
+      <tr>
+        <td><span class="blank-num">3</span> in- / im- / ir-<span class="eg">inconclusive, impartial, irresolute</span></td>
+        <td></td>
+        <td><select class="match-select" id="pa-3">
+          <option value="">Select one</option>
+          <option>apart, away, or not</option>
+          <option>before</option>
+          <option>out, out of</option>
+          <option>not</option>
+          <option>back or again</option>
+          </select></td>
+      </tr>
+      <tr>
+        <td><span class="blank-num">4</span> dis- / di-<span class="eg">disparate, discrepancy, digress</span></td>
+        <td></td>
+        <td><select class="match-select" id="pa-4">
+          <option value="">Select one</option>
+          <option>out, out of</option>
+          <option>not</option>
+          <option>before</option>
+          <option>back or again</option>
+          <option>apart, away, or not</option>
+          </select></td>
+      </tr>
+      <tr>
+        <td><span class="blank-num">5</span> ex- / e-<span class="eg">exonerate, eloquent</span></td>
+        <td></td>
+        <td><select class="match-select" id="pa-5">
+          <option value="">Select one</option>
+          <option>not</option>
+          <option>apart, away, or not</option>
+          <option>back or again</option>
+          <option>out, out of</option>
+          <option>before</option>
+          </select></td>
+      </tr>
+    </table>
+    <div class="feedback" id="fb-pa"></div>
+  </div>
+
+  <div class="section-heading">Questions 6&ndash;10 &middot; Matching</div>
+  <div class="section-sub">Match each prefix to its meaning.</div>
+  <div class="q-card">
+    <table class="match-table">
+      <tr><th>Prefix</th><th></th><th>Meaning</th></tr>
+      <tr>
+        <td><span class="blank-num">6</span> sub- / sup-<span class="eg">subvert, subsumed, supposition</span></td>
+        <td></td>
+        <td><select class="match-select" id="pb-6">
+          <option value="">Select one</option>
+          <option>across, beyond</option>
+          <option>same</option>
+          <option>different, other</option>
+          <option>under</option>
+          <option>together, with</option>
+          </select></td>
+      </tr>
+      <tr>
+        <td><span class="blank-num">7</span> con- / com- / co-<span class="eg">concede, compound, coalesce</span></td>
+        <td></td>
+        <td><select class="match-select" id="pb-7">
+          <option value="">Select one</option>
+          <option>same</option>
+          <option>different, other</option>
+          <option>together, with</option>
+          <option>across, beyond</option>
+          <option>under</option>
+          </select></td>
+      </tr>
+      <tr>
+        <td><span class="blank-num">8</span> trans-<span class="eg">transient, transcend</span></td>
+        <td></td>
+        <td><select class="match-select" id="pb-8">
+          <option value="">Select one</option>
+          <option>across, beyond</option>
+          <option>same</option>
+          <option>under</option>
+          <option>together, with</option>
+          <option>different, other</option>
+          </select></td>
+      </tr>
+      <tr>
+        <td><span class="blank-num">9</span> hetero-<span class="eg">heterogeneous</span></td>
+        <td></td>
+        <td><select class="match-select" id="pb-9">
+          <option value="">Select one</option>
+          <option>together, with</option>
+          <option>under</option>
+          <option>same</option>
+          <option>across, beyond</option>
+          <option>different, other</option>
+          </select></td>
+      </tr>
+      <tr>
+        <td><span class="blank-num">10</span> homo-<span class="eg">homogeneous</span></td>
+        <td></td>
+        <td><select class="match-select" id="pb-10">
+          <option value="">Select one</option>
+          <option>different, other</option>
+          <option>same</option>
+          <option>under</option>
+          <option>together, with</option>
+          <option>across, beyond</option>
+          </select></td>
+      </tr>
+    </table>
+    <div class="feedback" id="fb-pb"></div>
+  </div>
+
+  <div class="section-heading">Questions 11&ndash;15 &middot; Greek Prefixes</div>
+  <div class="section-sub">Use the word you already know to figure out what the prefix means.</div>
+  <div class="q-card">
+    <div class="q-num">Question 11</div>
+    <div class="q-text"><em>Panacea</em> begins with the Greek prefix <strong>pan-</strong>, and a panacea is a supposed cure for every problem. What does <strong>pan-</strong> mean?</div>
+    <div class="choices">
+      <label class="choice-label"><input type="radio" name="q11" value="A"> A &nbsp; small</label>
+      <label class="choice-label"><input type="radio" name="q11" value="B"> B &nbsp; painful</label>
+      <label class="choice-label"><input type="radio" name="q11" value="C"> C &nbsp; false</label>
+      <label class="choice-label"><input type="radio" name="q11" value="D"> D &nbsp; all</label>
+    </div>
+    <div class="feedback" id="fb-q11"></div>
+  </div>
+  <div class="q-card">
+    <div class="q-num">Question 12</div>
+    <div class="q-text"><em>Hyperbole</em> combines <strong>hyper-</strong> with the Greek <em>ballein</em>, "to throw." Hyperbole is exaggeration. What does <strong>hyper-</strong> mean?</div>
+    <div class="choices">
+      <label class="choice-label"><input type="radio" name="q12" value="A"> A &nbsp; over, beyond</label>
+      <label class="choice-label"><input type="radio" name="q12" value="B"> B &nbsp; again</label>
+      <label class="choice-label"><input type="radio" name="q12" value="C"> C &nbsp; under, beneath</label>
+      <label class="choice-label"><input type="radio" name="q12" value="D"> D &nbsp; against</label>
+    </div>
+    <div class="feedback" id="fb-q12"></div>
+  </div>
+  <div class="q-card">
+    <div class="q-num">Question 13</div>
+    <div class="q-text"><em>Apathetic</em> combines <strong>a-</strong> with the Greek <em>pathos</em>, "feeling." What does <strong>a-</strong> mean?</div>
+    <div class="choices">
+      <label class="choice-label"><input type="radio" name="q13" value="A"> A &nbsp; before</label>
+      <label class="choice-label"><input type="radio" name="q13" value="B"> B &nbsp; toward</label>
+      <label class="choice-label"><input type="radio" name="q13" value="C"> C &nbsp; without</label>
+      <label class="choice-label"><input type="radio" name="q13" value="D"> D &nbsp; too much</label>
+    </div>
+    <div class="feedback" id="fb-q13"></div>
+  </div>
+  <div class="q-card">
+    <div class="q-num">Question 14</div>
+    <div class="q-text">In <em>misanthropic</em>, the <strong>mis-</strong> is not the English mis- of <em>misspell</em>. It comes from the Greek <em>misein</em>, and <em>anthropos</em> means "human." Since a misanthrope dislikes people, what does this <strong>mis-</strong> mean?</div>
+    <div class="choices">
+      <label class="choice-label"><input type="radio" name="q14" value="A"> A &nbsp; wrongly</label>
+      <label class="choice-label"><input type="radio" name="q14" value="B"> B &nbsp; study</label>
+      <label class="choice-label"><input type="radio" name="q14" value="C"> C &nbsp; hate</label>
+      <label class="choice-label"><input type="radio" name="q14" value="D"> D &nbsp; love</label>
+    </div>
+    <div class="feedback" id="fb-q14"></div>
+  </div>
+  <div class="q-card">
+    <div class="q-num">Question 15</div>
+    <div class="q-text"><em>Ambivalent</em> describes having mixed feelings about something. Which meaning of <strong>ambi-</strong> fits?</div>
+    <div class="choices">
+      <label class="choice-label"><input type="radio" name="q15" value="A"> A &nbsp; around</label>
+      <label class="choice-label"><input type="radio" name="q15" value="B"> B &nbsp; one</label>
+      <label class="choice-label"><input type="radio" name="q15" value="C"> C &nbsp; none</label>
+      <label class="choice-label"><input type="radio" name="q15" value="D"> D &nbsp; both</label>
+    </div>
+    <div class="feedback" id="fb-q15"></div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn-primary" onclick="checkPart(0)">Check Answers</button>
+    <span class="score-tally" id="tally-0"></span>
+  </div>
+  <p class="next-hint" id="next-0" style="display:none;">Next: Roots &rarr; <button class="btn btn-outline" style="margin-left:0.5rem;padding:0.45rem 1rem;" onclick="showTab(1)">Go to Roots</button></p>
+
+</div>
+</div>
+<!-- ROOTS -->
+<div class="panel" id="panel-1">
+<div class="panel-inner">
+  <div class="week-label">Part 2</div>
+  <div class="panel-title">Roots</div>
+  <div class="panel-subtitle">The root is the core of the word. Once you know a root, every word built on it gets easier.</div>
+
+  <div class="section-heading">Questions 16&ndash;20 &middot; Matching</div>
+  <div class="section-sub">Match each Latin root to its meaning.</div>
+  <div class="q-card">
+    <table class="match-table">
+      <tr><th>Root</th><th></th><th>Meaning</th></tr>
+      <tr>
+        <td><span class="blank-num">16</span> tract<span class="eg">protracted, intractable, retract</span></td>
+        <td></td>
+        <td><select class="match-select" id="ra-16">
+          <option value="">Select one</option>
+          <option>shut, close</option>
+          <option>run</option>
+          <option>go, yield</option>
+          <option>pull, drag</option>
+          <option>put, place</option>
+          </select></td>
+      </tr>
+      <tr>
+        <td><span class="blank-num">17</span> ced / cede<span class="eg">precedent, antecedent, concede</span></td>
+        <td></td>
+        <td><select class="match-select" id="ra-17">
+          <option value="">Select one</option>
+          <option>go, yield</option>
+          <option>shut, close</option>
+          <option>pull, drag</option>
+          <option>run</option>
+          <option>put, place</option>
+          </select></td>
+      </tr>
+      <tr>
+        <td><span class="blank-num">18</span> clud / clus<span class="eg">preclude, recluse</span></td>
+        <td></td>
+        <td><select class="match-select" id="ra-18">
+          <option value="">Select one</option>
+          <option>go, yield</option>
+          <option>run</option>
+          <option>put, place</option>
+          <option>shut, close</option>
+          <option>pull, drag</option>
+          </select></td>
+      </tr>
+      <tr>
+        <td><span class="blank-num">19</span> curr / curs<span class="eg">recourse, precursor</span></td>
+        <td></td>
+        <td><select class="match-select" id="ra-19">
+          <option value="">Select one</option>
+          <option>go, yield</option>
+          <option>put, place</option>
+          <option>pull, drag</option>
+          <option>shut, close</option>
+          <option>run</option>
+          </select></td>
+      </tr>
+      <tr>
+        <td><span class="blank-num">20</span> pon / pos<span class="eg">supposition, presuppose, compound</span></td>
+        <td></td>
+        <td><select class="match-select" id="ra-20">
+          <option value="">Select one</option>
+          <option>put, place</option>
+          <option>run</option>
+          <option>go, yield</option>
+          <option>shut, close</option>
+          <option>pull, drag</option>
+          </select></td>
+      </tr>
+    </table>
+    <div class="feedback" id="fb-ra"></div>
+  </div>
+
+  <div class="section-heading">Questions 21&ndash;25 &middot; Matching</div>
+  <div class="section-sub">Match each Latin root to its meaning.</div>
+  <div class="q-card">
+    <table class="match-table">
+      <tr><th>Root</th><th></th><th>Meaning</th></tr>
+      <tr>
+        <td><span class="blank-num">21</span> anim<span class="eg">magnanimous, equanimity</span></td>
+        <td></td>
+        <td><select class="match-select" id="rb-21">
+          <option value="">Select one</option>
+          <option>hold</option>
+          <option>burden</option>
+          <option>speak</option>
+          <option>believe</option>
+          <option>mind, spirit</option>
+          </select></td>
+      </tr>
+      <tr>
+        <td><span class="blank-num">22</span> onus / oner<span class="eg">onerous, exonerate</span></td>
+        <td></td>
+        <td><select class="match-select" id="rb-22">
+          <option value="">Select one</option>
+          <option>hold</option>
+          <option>speak</option>
+          <option>burden</option>
+          <option>believe</option>
+          <option>mind, spirit</option>
+          </select></td>
+      </tr>
+      <tr>
+        <td><span class="blank-num">23</span> cred<span class="eg">credulous</span></td>
+        <td></td>
+        <td><select class="match-select" id="rb-23">
+          <option value="">Select one</option>
+          <option>mind, spirit</option>
+          <option>believe</option>
+          <option>burden</option>
+          <option>hold</option>
+          <option>speak</option>
+          </select></td>
+      </tr>
+      <tr>
+        <td><span class="blank-num">24</span> loqu<span class="eg">eloquent</span></td>
+        <td></td>
+        <td><select class="match-select" id="rb-24">
+          <option value="">Select one</option>
+          <option>speak</option>
+          <option>hold</option>
+          <option>burden</option>
+          <option>believe</option>
+          <option>mind, spirit</option>
+          </select></td>
+      </tr>
+      <tr>
+        <td><span class="blank-num">25</span> ten<span class="eg">tenacious, tenet</span></td>
+        <td></td>
+        <td><select class="match-select" id="rb-25">
+          <option value="">Select one</option>
+          <option>believe</option>
+          <option>speak</option>
+          <option>mind, spirit</option>
+          <option>hold</option>
+          <option>burden</option>
+          </select></td>
+      </tr>
+    </table>
+    <div class="feedback" id="fb-rb"></div>
+  </div>
+
+  <div class="section-heading">Questions 26&ndash;27 &middot; Root Detective</div>
+  <div class="section-sub">Use the word you know to work out what the root means.</div>
+  <div class="q-card">
+    <div class="q-num">Question 26</div>
+    <div class="q-text"><em>Orthodox</em> combines the Greek <em>orthos</em> ("straight, correct") with <em>doxa</em>. An orthodox view is the traditional, accepted one. What does <em>doxa</em> most likely mean?</div>
+    <div class="choices">
+      <label class="choice-label"><input type="radio" name="q26" value="A"> A &nbsp; door, entrance</label>
+      <label class="choice-label"><input type="radio" name="q26" value="B"> B &nbsp; opinion, belief</label>
+      <label class="choice-label"><input type="radio" name="q26" value="C"> C &nbsp; rule-breaker</label>
+      <label class="choice-label"><input type="radio" name="q26" value="D"> D &nbsp; teacher</label>
+    </div>
+    <div class="feedback" id="fb-q26"></div>
+  </div>
+  <div class="q-card">
+    <div class="q-num">Question 27</div>
+    <div class="q-text"><em>Levity</em> comes from the Latin <em>levis</em>. Levity is lightness of mood, often at a serious moment. What does <em>levis</em> mean?</div>
+    <div class="choices">
+      <label class="choice-label"><input type="radio" name="q27" value="A"> A &nbsp; loud</label>
+      <label class="choice-label"><input type="radio" name="q27" value="B"> B &nbsp; light (not heavy)</label>
+      <label class="choice-label"><input type="radio" name="q27" value="C"> C &nbsp; left</label>
+      <label class="choice-label"><input type="radio" name="q27" value="D"> D &nbsp; level</label>
+    </div>
+    <div class="feedback" id="fb-q27"></div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn-primary" onclick="checkPart(1)">Check Answers</button>
+    <span class="score-tally" id="tally-1"></span>
+  </div>
+  <p class="next-hint" id="next-1" style="display:none;">Next: Root Families &rarr; <button class="btn btn-outline" style="margin-left:0.5rem;padding:0.45rem 1rem;" onclick="showTab(2)">Go to Root Families</button></p>
+
+</div>
+</div>
+<!-- ROOT FAMILIES -->
+<div class="panel" id="panel-2">
+<div class="panel-inner">
+  <div class="week-label">Part 3</div>
+  <div class="panel-title">Root Families &amp; Impostors</div>
+  <div class="panel-subtitle">Words that share a root are related, even when they look different. Some words only look related. Watch out for the impostors!</div>
+
+  <div class="section-heading">Questions 28&ndash;35 &middot; Find the Relative</div>
+  <div class="section-sub">Choose the word that belongs to the same family.</div>
+  <div class="q-card">
+    <div class="q-num">Question 28</div>
+    <div class="q-text"><em>Onerous</em> comes from the Latin <em>onus</em>, "burden." Which word from our course shares this root?</div>
+    <div class="choices">
+      <label class="choice-label"><input type="radio" name="q28" value="A"> A &nbsp; orthodox</label>
+      <label class="choice-label"><input type="radio" name="q28" value="B"> B &nbsp; obliterate</label>
+      <label class="choice-label"><input type="radio" name="q28" value="C"> C &nbsp; exonerate</label>
+      <label class="choice-label"><input type="radio" name="q28" value="D"> D &nbsp; ostracize</label>
+    </div>
+    <div class="feedback" id="fb-q28"></div>
+  </div>
+  <div class="q-card">
+    <div class="q-num">Question 29</div>
+    <div class="q-text"><em>Preclude</em> contains the root <em>clud</em>, "to shut." Which word from our course shares this root?</div>
+    <div class="choices">
+      <label class="choice-label"><input type="radio" name="q29" value="A"> A &nbsp; repeal</label>
+      <label class="choice-label"><input type="radio" name="q29" value="B"> B &nbsp; rebuke</label>
+      <label class="choice-label"><input type="radio" name="q29" value="C"> C &nbsp; recluse</label>
+      <label class="choice-label"><input type="radio" name="q29" value="D"> D &nbsp; rectify</label>
+    </div>
+    <div class="feedback" id="fb-q29"></div>
+  </div>
+  <div class="q-card">
+    <div class="q-num">Question 30</div>
+    <div class="q-text"><em>Protracted</em> contains the root <em>tract</em>, "to pull or drag." Which word from our course shares this root?</div>
+    <div class="choices">
+      <label class="choice-label"><input type="radio" name="q30" value="A"> A &nbsp; retract</label>
+      <label class="choice-label"><input type="radio" name="q30" value="B"> B &nbsp; refute</label>
+      <label class="choice-label"><input type="radio" name="q30" value="C"> C &nbsp; rectify</label>
+      <label class="choice-label"><input type="radio" name="q30" value="D"> D &nbsp; recant</label>
+    </div>
+    <div class="feedback" id="fb-q30"></div>
+  </div>
+  <div class="q-card">
+    <div class="q-num">Question 31</div>
+    <div class="q-text"><em>Recourse</em> contains the root <em>curr/curs</em>, "to run." Which word from our course shares this root?</div>
+    <div class="choices">
+      <label class="choice-label"><input type="radio" name="q31" value="A"> A &nbsp; precursor</label>
+      <label class="choice-label"><input type="radio" name="q31" value="B"> B &nbsp; precedent</label>
+      <label class="choice-label"><input type="radio" name="q31" value="C"> C &nbsp; precarious</label>
+      <label class="choice-label"><input type="radio" name="q31" value="D"> D &nbsp; precipitous</label>
+    </div>
+    <div class="feedback" id="fb-q31"></div>
+  </div>
+  <div class="q-card">
+    <div class="q-num">Question 32</div>
+    <div class="q-text"><em>Tenacious</em> comes from the Latin <em>tenere</em>, "to hold." Which word from our course truly shares this root?</div>
+    <div class="choices">
+      <label class="choice-label"><input type="radio" name="q32" value="A"> A &nbsp; tenuous</label>
+      <label class="choice-label"><input type="radio" name="q32" value="B"> B &nbsp; taciturn</label>
+      <label class="choice-label"><input type="radio" name="q32" value="C"> C &nbsp; tenet</label>
+      <label class="choice-label"><input type="radio" name="q32" value="D"> D &nbsp; stringent</label>
+    </div>
+    <div class="feedback" id="fb-q32"></div>
+  </div>
+  <div class="q-card">
+    <div class="q-num">Question 33</div>
+    <div class="q-text"><em>Erratic</em> comes from the Latin <em>errare</em>, "to wander." Which word from our course shares this root?</div>
+    <div class="choices">
+      <label class="choice-label"><input type="radio" name="q33" value="A"> A &nbsp; arcane</label>
+      <label class="choice-label"><input type="radio" name="q33" value="B"> B &nbsp; aberrant</label>
+      <label class="choice-label"><input type="radio" name="q33" value="C"> C &nbsp; ardent</label>
+      <label class="choice-label"><input type="radio" name="q33" value="D"> D &nbsp; arduous</label>
+    </div>
+    <div class="feedback" id="fb-q33"></div>
+  </div>
+  <div class="q-card">
+    <div class="q-num">Question 34</div>
+    <div class="q-text"><em>Ardent</em> comes from the Latin <em>ardere</em>, "to burn." Which word from our course comes from a different Latin verb that also means "to burn"?</div>
+    <div class="choices">
+      <label class="choice-label"><input type="radio" name="q34" value="A"> A &nbsp; flagrant</label>
+      <label class="choice-label"><input type="radio" name="q34" value="B"> B &nbsp; staunch</label>
+      <label class="choice-label"><input type="radio" name="q34" value="C"> C &nbsp; culpable</label>
+      <label class="choice-label"><input type="radio" name="q34" value="D"> D &nbsp; adroit</label>
+    </div>
+    <div class="feedback" id="fb-q34"></div>
+  </div>
+  <div class="q-card">
+    <div class="q-num">Question 35</div>
+    <div class="q-text"><em>Ephemeral</em> comes from the Greek <em>hemera</em>, "day": something ephemeral might last only a day. Which word from our course comes from a Latin word meaning "every day"?</div>
+    <div class="choices">
+      <label class="choice-label"><input type="radio" name="q35" value="A"> A &nbsp; prosaic</label>
+      <label class="choice-label"><input type="radio" name="q35" value="B"> B &nbsp; transient</label>
+      <label class="choice-label"><input type="radio" name="q35" value="C"> C &nbsp; quotidian</label>
+      <label class="choice-label"><input type="radio" name="q35" value="D"> D &nbsp; perennial</label>
+    </div>
+    <div class="feedback" id="fb-q35"></div>
+  </div>
+
+  <div class="section-heading">Questions 36&ndash;39 &middot; Spot the Impostor</div>
+  <div class="section-sub">Not every word that looks like it has a prefix actually has one.</div>
+  <div class="q-card">
+    <div class="q-num">Question 36</div>
+    <div class="q-text">A student guesses that <em>malleable</em> means "badly shaped" because it starts with <strong>mal-</strong>. What is wrong with that guess?</div>
+    <div class="choices">
+      <label class="choice-label"><input type="radio" name="q36" value="A"> A &nbsp; Malleable is a noun, so prefixes do not apply to it.</label>
+      <label class="choice-label"><input type="radio" name="q36" value="B"> B &nbsp; Nothing is wrong; malleable does mean badly shaped.</label>
+      <label class="choice-label"><input type="radio" name="q36" value="C"> C &nbsp; Mal- means &quot;good,&quot; so malleable means well shaped.</label>
+      <label class="choice-label"><input type="radio" name="q36" value="D"> D &nbsp; Malleable comes from the Latin malleus, &quot;hammer&quot;; it means able to be shaped or influenced.</label>
+    </div>
+    <div class="feedback" id="fb-q36"></div>
+  </div>
+  <div class="q-card">
+    <div class="q-num">Question 37</div>
+    <div class="q-text"><em>Inchoate</em> looks like it might be <strong>in-</strong> (not) + something. It actually comes from the Latin <em>inchoare</em>, "to begin." Which meaning fits?</div>
+    <div class="choices">
+      <label class="choice-label"><input type="radio" name="q37" value="A"> A &nbsp; not able to be chosen</label>
+      <label class="choice-label"><input type="radio" name="q37" value="B"> B &nbsp; completely finished</label>
+      <label class="choice-label"><input type="radio" name="q37" value="C"> C &nbsp; not connected to anything</label>
+      <label class="choice-label"><input type="radio" name="q37" value="D"> D &nbsp; just begun and not yet fully formed</label>
+    </div>
+    <div class="feedback" id="fb-q37"></div>
+  </div>
+  <div class="q-card">
+    <div class="q-num">Question 38</div>
+    <div class="q-text">In most of our words, <strong>in-</strong> means "not." In which word does <strong>in-</strong> mean "in, into" instead?</div>
+    <div class="choices">
+      <label class="choice-label"><input type="radio" name="q38" value="A"> A &nbsp; inducement</label>
+      <label class="choice-label"><input type="radio" name="q38" value="B"> B &nbsp; inconclusive</label>
+      <label class="choice-label"><input type="radio" name="q38" value="C"> C &nbsp; irresolute</label>
+      <label class="choice-label"><input type="radio" name="q38" value="D"> D &nbsp; impartial</label>
+    </div>
+    <div class="feedback" id="fb-q38"></div>
+  </div>
+  <div class="q-card">
+    <div class="q-num">Question 39</div>
+    <div class="q-text"><em>Disinterested</em> starts with <strong>dis-</strong>, but it does NOT mean bored. Which sentence uses it correctly?</div>
+    <div class="choices">
+      <label class="choice-label"><input type="radio" name="q39" value="A"> A &nbsp; The disinterested students stared out the window during the lecture.</label>
+      <label class="choice-label"><input type="radio" name="q39" value="B"> B &nbsp; The contest needed a disinterested judge with no connection to any of the bakers.</label>
+      <label class="choice-label"><input type="radio" name="q39" value="C"> C &nbsp; The disinterested crowd left before the game ended.</label>
+      <label class="choice-label"><input type="radio" name="q39" value="D"> D &nbsp; He was so disinterested in the movie that he fell asleep.</label>
+    </div>
+    <div class="feedback" id="fb-q39"></div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn-primary" onclick="checkPart(2)">Check Answers</button>
+    <span class="score-tally" id="tally-2"></span>
+  </div>
+  <p class="next-hint" id="next-2" style="display:none;">Next: Crack the Code &rarr; <button class="btn btn-outline" style="margin-left:0.5rem;padding:0.45rem 1rem;" onclick="showTab(3)">Go to Crack the Code</button></p>
+
+</div>
+</div>
+<!-- CRACK THE CODE -->
+<div class="panel" id="panel-3">
+<div class="panel-inner">
+  <div class="week-label">Part 4</div>
+  <div class="panel-title">Crack the Code</div>
+  <div class="panel-subtitle">This is the real payoff: none of these words were in our sets, but you already have the pieces to figure them out.</div>
+
+  <div class="intro-card">On test day you will meet words you have never studied. When that happens, look for a prefix or root you recognize, then check your guess against the context of the sentence.</div>
+  <div class="section-heading">Questions 40&ndash;47 &middot; New Words</div>
+  <div class="section-sub">Use roots and prefixes from our course to decode each word.</div>
+  <div class="q-card">
+    <div class="q-num">Question 40</div>
+    <div class="q-text">You know <em>culpable</em> (from <em>culpa</em>, "blame") and the prefix <strong>ex-</strong> (out). What does <em>exculpate</em> most likely mean?</div>
+    <div class="choices">
+      <label class="choice-label"><input type="radio" name="q40" value="A"> A &nbsp; to praise someone publicly</label>
+      <label class="choice-label"><input type="radio" name="q40" value="B"> B &nbsp; to assign blame to someone</label>
+      <label class="choice-label"><input type="radio" name="q40" value="C"> C &nbsp; to dig something out</label>
+      <label class="choice-label"><input type="radio" name="q40" value="D"> D &nbsp; to clear someone of blame</label>
+    </div>
+    <div class="feedback" id="fb-q40"></div>
+  </div>
+  <div class="q-card">
+    <div class="q-num">Question 41</div>
+    <div class="q-text">You know <em>eloquent</em> and the root <em>loqu</em> (speak). What does <em>loquacious</em> most likely mean?</div>
+    <div class="choices">
+      <label class="choice-label"><input type="radio" name="q41" value="A"> A &nbsp; very talkative</label>
+      <label class="choice-label"><input type="radio" name="q41" value="B"> B &nbsp; easily fooled</label>
+      <label class="choice-label"><input type="radio" name="q41" value="C"> C &nbsp; bitter in tone</label>
+      <label class="choice-label"><input type="radio" name="q41" value="D"> D &nbsp; silent and reserved</label>
+    </div>
+    <div class="feedback" id="fb-q41"></div>
+  </div>
+  <div class="q-card">
+    <div class="q-num">Question 42</div>
+    <div class="q-text">You know <em>credulous</em> (too ready to believe) and the prefix <strong>in-</strong> (not). What does <em>incredulous</em> most likely mean?</div>
+    <div class="choices">
+      <label class="choice-label"><input type="radio" name="q42" value="A"> A &nbsp; too quick to believe anything</label>
+      <label class="choice-label"><input type="radio" name="q42" value="B"> B &nbsp; unwilling or unable to believe something</label>
+      <label class="choice-label"><input type="radio" name="q42" value="C"> C &nbsp; lacking any interest</label>
+      <label class="choice-label"><input type="radio" name="q42" value="D"> D &nbsp; deserving great praise</label>
+    </div>
+    <div class="feedback" id="fb-q42"></div>
+  </div>
+  <div class="q-card">
+    <div class="q-num">Question 43</div>
+    <div class="q-text">You know <em>digress</em> (<em>gress</em> = step) and the prefix <strong>trans-</strong> (across, beyond). What does <em>transgress</em> most likely mean?</div>
+    <div class="choices">
+      <label class="choice-label"><input type="radio" name="q43" value="A"> A &nbsp; to step back to a starting point</label>
+      <label class="choice-label"><input type="radio" name="q43" value="B"> B &nbsp; to walk slowly</label>
+      <label class="choice-label"><input type="radio" name="q43" value="C"> C &nbsp; to stay carefully within bounds</label>
+      <label class="choice-label"><input type="radio" name="q43" value="D"> D &nbsp; to go beyond a limit or break a rule</label>
+    </div>
+    <div class="feedback" id="fb-q43"></div>
+  </div>
+  <div class="q-card">
+    <div class="q-num">Question 44</div>
+    <div class="q-text">You know <em>magnanimous</em> and <em>equanimity</em> (<em>anim</em> = mind) and that <em>uni-</em> means one. What does <em>unanimous</em> most likely mean?</div>
+    <div class="choices">
+      <label class="choice-label"><input type="radio" name="q44" value="A"> A &nbsp; evenly split</label>
+      <label class="choice-label"><input type="radio" name="q44" value="B"> B &nbsp; lacking energy</label>
+      <label class="choice-label"><input type="radio" name="q44" value="C"> C &nbsp; fully in agreement, as if of one mind</label>
+      <label class="choice-label"><input type="radio" name="q44" value="D"> D &nbsp; having no name</label>
+    </div>
+    <div class="feedback" id="fb-q44"></div>
+  </div>
+  <div class="q-card">
+    <div class="q-num">Question 45</div>
+    <div class="q-text">You know <em>retract</em> and <em>protracted</em> (<em>tract</em> = pull). If something <em>detracts</em> from an achievement, what does it do?</div>
+    <div class="choices">
+      <label class="choice-label"><input type="radio" name="q45" value="A"> A &nbsp; repeats it</label>
+      <label class="choice-label"><input type="radio" name="q45" value="B"> B &nbsp; takes away from its value</label>
+      <label class="choice-label"><input type="radio" name="q45" value="C"> C &nbsp; hides it completely</label>
+      <label class="choice-label"><input type="radio" name="q45" value="D"> D &nbsp; adds to its importance</label>
+    </div>
+    <div class="feedback" id="fb-q45"></div>
+  </div>
+  <div class="q-card">
+    <div class="q-num">Question 46</div>
+    <div class="q-text">You know <em>recourse</em> and <em>precursor</em> (<em>curr</em> = run) and the prefix <strong>con-</strong> (together). What does <em>concurrent</em> most likely mean?</div>
+    <div class="choices">
+      <label class="choice-label"><input type="radio" name="q46" value="A"> A &nbsp; happening at the same time</label>
+      <label class="choice-label"><input type="radio" name="q46" value="B"> B &nbsp; already finished</label>
+      <label class="choice-label"><input type="radio" name="q46" value="C"> C &nbsp; happening one after another</label>
+      <label class="choice-label"><input type="radio" name="q46" value="D"> D &nbsp; moving in opposite directions</label>
+    </div>
+    <div class="feedback" id="fb-q46"></div>
+  </div>
+  <div class="q-card">
+    <div class="q-num">Question 47</div>
+    <div class="q-text">You know <em>orthodox</em> (<em>ortho</em> = correct, <em>dox</em> = opinion) and <em>heterogeneous</em> (<em>hetero</em> = different). What does <em>heterodox</em> most likely mean?</div>
+    <div class="choices">
+      <label class="choice-label"><input type="radio" name="q47" value="A"> A &nbsp; strictly following tradition</label>
+      <label class="choice-label"><input type="radio" name="q47" value="B"> B &nbsp; holding opinions that differ from accepted beliefs</label>
+      <label class="choice-label"><input type="radio" name="q47" value="C"> C &nbsp; unable to form any opinion</label>
+      <label class="choice-label"><input type="radio" name="q47" value="D"> D &nbsp; sharing the same opinion as everyone else</label>
+    </div>
+    <div class="feedback" id="fb-q47"></div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn-primary" onclick="checkPart(3)">Check Answers</button>
+    <span class="score-tally" id="tally-3"></span>
+  </div>
+
+  <hr class="divider">
+
+  <div style="text-align:center;">
+    <div style="font-family:'DM Serif Display',serif;font-size:1.25rem;margin-bottom:0.5rem;">All done!</div>
+    <p style="font-size:0.9rem;color:var(--muted);margin-bottom:1.25rem;">You made it through the whole course. Click below to see your final score.</p>
+    <button class="btn btn-primary" style="font-size:1rem;padding:0.85rem 2rem;" onclick="showFinalScore()">See My Results</button>
+  </div>
+
+  <div id="score-panel">
+    <div class="score-num" id="final-score-num"></div>
+    <div class="score-label" id="final-score-label"></div>
+    <div class="score-msg" id="final-score-msg"></div>
+    <div style="margin-top:1.5rem;">
+      <button class="btn btn-outline" onclick="resetAll()">&#8635; Start Over</button>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<footer style="text-align:center;padding:1.5rem 1rem 2rem;font-size:0.78rem;color:#a09880;border-top:1px solid #e4ddd3;">
+  This review was created with the assistance of AI and reviewed by Monica Winkler.
+</footer>
+
+<script>
+function showTab(i) {
+  document.querySelectorAll('.panel').forEach((p,idx)=>p.classList.toggle('active', idx===i));
+  document.querySelectorAll('.tab-nav button').forEach((b,idx)=>b.classList.toggle('active', idx===i));
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+const MC = {"q11": "D", "q12": "A", "q13": "C", "q14": "C", "q15": "D", "q26": "B", "q27": "B", "q28": "C", "q29": "C", "q30": "A", "q31": "A", "q32": "C", "q33": "B", "q34": "A", "q35": "C", "q36": "D", "q37": "D", "q38": "A", "q39": "B", "q40": "D", "q41": "A", "q42": "B", "q43": "D", "q44": "C", "q45": "B", "q46": "A", "q47": "B"};
+const EXPLAIN = {"q11": "Pan- means all. A panacea (pan + akos, \"remedy\") is a cure-all, which is why the word is so often used skeptically: nothing really fixes everything.", "q12": "Hyper- means over or beyond. Hyperbole literally \"throws beyond\" the truth, which is exactly what exaggeration does.", "q13": "A- means without. Someone apathetic is \"without feeling\": no interest, enthusiasm, or concern.", "q14": "This mis- comes from the Greek misein, \"to hate.\" A misanthropic person hates or distrusts humankind (anthropos). English mis- (\"wrongly\") only looks the same.", "q15": "Ambi- means both. If you are ambivalent, you feel pulled in both directions at once.", "q26": "Doxa means opinion or belief, so orthodox is literally \"correct opinion.\" The same idea hides in dogmatic: a dogma is a belief held as unquestionable.", "q27": "Levis means light, as opposed to heavy. Levity lightens the mood, and alleviate (to make a burden lighter) comes from the same root.", "q28": "Exonerate is ex- (out) + onus (burden): to free someone from the burden of blame. Onerous describes the burden itself.", "q29": "Recluse comes from re- + claudere, \"to shut away.\" A recluse shuts themselves away from others; to preclude is to shut out a possibility in advance.", "q30": "Retract is re- (back) + tract (pull): to pull back a statement. Protracted means dragged out; intractable is in the same family too.", "q31": "Precursor is pre- (before) + cursor (runner): something that runs ahead of what follows. A recourse is something you run back to for help. All four choices start with pre-, so the root is what decides it.", "q32": "Tenet is Latin for \"he holds\": a belief someone holds. Tenuous is a trap. It looks similar but comes from tenuis, \"thin,\" which is why a tenuous connection is a thin, weak one.", "q33": "Aberrant is ab- (away) + errare (wander): wandering away from what is normal. Erratic behavior wanders unpredictably. Error comes from the same root.", "q34": "Flagrant comes from flagrare, \"to burn.\" A flagrant violation is so obvious it practically blazes. Two different roots, same fiery image: ardent passion burns, and flagrant wrongdoing glares.", "q35": "Quotidian comes from the Latin quotidie, \"every day,\" so it means ordinary and everyday. Perennial is close but different: per annum means \"through the year.\"", "q36": "Malleable has no mal- prefix at all. It comes from malleus, \"hammer\": metal that is malleable can be hammered into shape, and a malleable person is easily shaped by others.", "q37": "Inchoate means just begun, not yet fully formed or developed, like an inchoate plan that is still only a rough idea. The in- here is part of the verb, not a \"not\" prefix.", "q38": "Inducement comes from inducere, \"to lead in\": something that leads you into acting. In the others, the prefix means not: not resolute, not conclusive, not partial.", "q39": "Disinterested means having no personal stake: impartial. A judge with no connection to the bakers is disinterested. Bored, unengaged people are uninterested or apathetic.", "q40": "Ex- (out) + culpa (blame): to take someone out from under blame. Exculpate is a close cousin of exonerate.", "q41": "Loquacious means talkative, full of speech. Its opposite is taciturn, a word from our course.", "q42": "In- (not) + cred (believe): not believing. An incredulous look says \"I don't buy it.\" Credulous is the opposite: believing too easily.", "q43": "Trans- (beyond) + gress (step): to step beyond a boundary. A transgression is a violation of a rule or law.", "q44": "Unus (one) + animus (mind): everyone of one mind. A unanimous vote has no dissent. (\"Having no name\" is anonymous, a different word.)", "q45": "De- (away) + tract (pull): to pull away from. A sloppy ending can detract from an otherwise strong essay.", "q46": "Con- (together) + curr (run): running together. Concurrent events happen at the same time, side by side.", "q47": "Hetero (different) + dox (opinion): a different opinion. Heterodox is the opposite of orthodox. Notice how two parts from two different words combine into a new one."};
+const SEL = {"pa-1": "back or again", "pa-2": "before", "pa-3": "not", "pa-4": "apart, away, or not", "pa-5": "out, out of", "pb-6": "under", "pb-7": "together, with", "pb-8": "across, beyond", "pb-9": "different, other", "pb-10": "same", "ra-16": "pull, drag", "ra-17": "go, yield", "ra-18": "shut, close", "ra-19": "run", "ra-20": "put, place", "rb-21": "mind, spirit", "rb-22": "burden", "rb-23": "believe", "rb-24": "speak", "rb-25": "hold"};
+const PARTS = [{"sel": [[["pa-1", "pa-2", "pa-3", "pa-4", "pa-5"], "fb-pa"], [["pb-6", "pb-7", "pb-8", "pb-9", "pb-10"], "fb-pb"]], "mc": ["q11", "q12", "q13", "q14", "q15"]}, {"sel": [[["ra-16", "ra-17", "ra-18", "ra-19", "ra-20"], "fb-ra"], [["rb-21", "rb-22", "rb-23", "rb-24", "rb-25"], "fb-rb"]], "mc": ["q26", "q27"]}, {"sel": [], "mc": ["q28", "q29", "q30", "q31", "q32", "q33", "q34", "q35", "q36", "q37", "q38", "q39"]}, {"sel": [], "mc": ["q40", "q41", "q42", "q43", "q44", "q45", "q46", "q47"]}];
+const MAXES = [15, 12, 12, 8];
+const scores = MAXES.map(()=>null);
+
+function gradeMC(ids){
+  let correct=0;
+  ids.forEach(q=>{
+    const sel=document.querySelector(`input[name="${q}"]:checked`);
+    const fb=document.getElementById(`fb-${q}`);
+    document.querySelectorAll(`input[name="${q}"]`).forEach(r=>r.parentElement.classList.remove('correct-choice','wrong-choice'));
+    if(sel){
+      if(sel.value===MC[q]){ sel.parentElement.classList.add('correct-choice'); fb.className='feedback correct'; fb.textContent='✓ Correct! '+EXPLAIN[q]; correct++; }
+      else { sel.parentElement.classList.add('wrong-choice'); document.querySelector(`input[name="${q}"][value="${MC[q]}"]`).parentElement.classList.add('correct-choice'); fb.className='feedback incorrect'; fb.textContent='✗ Not quite. '+EXPLAIN[q]; }
+    } else { fb.className='feedback incorrect'; fb.textContent='Please select an answer. '+EXPLAIN[q]; }
+  });
+  return correct;
+}
+
+function gradeSelects(ids, fbId){
+  let correct=0;
+  ids.forEach(id=>{
+    const el=document.getElementById(id);
+    el.classList.remove('correct-sel','wrong-sel');
+    if(el.value===SEL[id]){ el.classList.add('correct-sel'); correct++; }
+    else { el.classList.add('wrong-sel'); }
+  });
+  const fb=document.getElementById(fbId);
+  if(correct===ids.length){ fb.className='feedback correct'; fb.textContent='✓ All matching answers correct!'; }
+  else { fb.className='feedback incorrect'; fb.textContent='✗ Check the highlighted selections. Look at the example words for clues and try again.'; }
+  return correct;
+}
+
+function checkPart(i){
+  let c=0;
+  PARTS[i].sel.forEach(([ids,fb])=>{ c+=gradeSelects(ids,fb); });
+  c+=gradeMC(PARTS[i].mc);
+  scores[i]=c;
+  const t=document.getElementById('tally-'+i);
+  t.textContent=`${c}/${MAXES[i]}`;
+  t.classList.add('visible');
+  const n=document.getElementById('next-'+i);
+  if(n) n.style.display='block';
+}
+
+function showFinalScore() {
+  let total=0, earned=0;
+  MAXES.forEach((m,i)=>{ total+=m; if(scores[i]!==null) earned+=scores[i]; });
+  const pct = Math.round((earned/total)*100);
+  document.getElementById('final-score-num').textContent=`${earned}/${total}`;
+  document.getElementById('final-score-label').textContent=`${pct}% · Roots & Prefixes`;
+  const msgs = [
+    [90,'Outstanding! You can take words apart like a linguist. Bring that skill to test day.'],
+    [75,'Great work! You know your roots. Review the impostors and you will be ready for anything.'],
+    [60,'Solid effort. Go back to the parts where you lost points; the example words are your best clues.'],
+    [0,'Keep practicing! Revisit the matching sections, then try Crack the Code again.']
+  ];
+  document.getElementById('final-score-msg').textContent = msgs.find(([t])=>pct>=t)[1] + ' Thank you for a wonderful course, and good luck on the SAT!';
+  const panel=document.getElementById('score-panel');
+  panel.classList.add('active');
+  panel.scrollIntoView({behavior:'smooth', block:'center'});
+}
+
+function resetAll() {
+  scores.fill(null);
+  document.querySelectorAll('input[type=radio]').forEach(r=>{ r.checked=false; r.parentElement.classList.remove('correct-choice','wrong-choice'); });
+  document.querySelectorAll('select').forEach(s=>{ s.selectedIndex=0; s.classList.remove('correct-sel','wrong-sel'); });
+  document.querySelectorAll('.feedback').forEach(f=>{ f.className='feedback'; f.textContent=''; });
+  document.querySelectorAll('.score-tally').forEach(t=>{ t.textContent=''; t.classList.remove('visible'); });
+  document.querySelectorAll('.next-hint').forEach(n=>n.style.display='none');
+  document.getElementById('score-panel').classList.remove('active');
+  showTab(0);
+}
+</script>
+</body>
+</html>
